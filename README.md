@@ -13,7 +13,7 @@ The patch changes **behaviour, skill and the use of spells, styles, buffs and re
 
 The full list is in **[CHANGELOG.md](CHANGELOG.md)**. In short:
 
-- **Every bot is a Veteran.** Instant reactions, no deliberate mistakes. Bots notice enemies within 3000 units straight away and groups react together.
+- **Every bot is a Veteran.** Instant reactions, no deliberate mistakes. Bots notice enemies within 4500 units straight away and groups react together.
 - **The population is split into roles, as in 1.65.**
   - **Zergs:** up to 40 bots in several groups with one leader. They muster, then move from gate to gate in the hot front.
   - **Gank guilds:** fixed groups of eight, always the same eight bots with a classic setup, that only go out when all eight are online.
@@ -32,6 +32,7 @@ The full list is in **[CHANGELOG.md](CHANGELOG.md)**. In short:
 - **Sieges.** More sieges at once, attackers commit, and keep doors take double damage so sieges finish.
 - **Respawn.** Bots release to their border keep, take the medallion and port back to the fight.
 - **Herald.** Rankings are added to the launcher's Herald: realm ranks, deadliest players, K/D, best of each class, guilds at war and realm totals.
+- **Pets.** Bots kill the owner, not the pet; pets on the group are mezzed, stunned or rooted.
 - **Companions.** Hired companions stay companions: they are called from the healer and never buy their own gear.
 
 ## Requirements

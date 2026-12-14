@@ -1,12 +1,22 @@
 # Changelog
 
+## 1.0.1
+
+- **Your target is not the group's target in RvR.** The bots in your group follow the group's assist rules, like a bot-only group; an explicit attack or assist order still sets their target. PvE is unchanged.
+- **Pets are not preferred over real enemies.** A bot that picks an enemy pet switches to its owner within 1500 units, or to the nearest enemy player or bot within 800. A pet stays the target when it is the whole group's call (a Theurgist pet one-shot by the assist train), when a tank peels it off a group mate (stun and snare, then it leaves it), or when only pets are around. Pets attacking the group are crowd control subjects (mez, stun) and top root targets.
+- **Healers die last.** As in 1.65 they are mezzed and interrupted while the damage goes on casters and tanks (kill priority 30, was 90; Druid and Midgard Healer too).
+- **Hero stag works.** The bot's Stag was built but never started (no stag at all) and then locked for ~41 hours; now 30 seconds, 15 minute reuse, as for players (a bug already in 1.2.3).
+- **Herald K/D for players.** A death to enemy bots (or their pets) now counts as a PvP death even when no player took part.
+- **`/lstest gank [alb|mid|hib|<guild>]`** (GM): an enemy gank guild with all 8 members alive is moved 2500 units in front of you, for an 8v8 on demand.
+- Fixed a rare error when a bot was asked to assist while it was thinking on another thread (area spell evaluation).
+
 ## 1.0.0 — first public release (for Living Server v1.2.3)
 
 All the changes below are applied by `rvr_botai_patch.py` (code) or by the `db_*.py` scripts (database). They change behaviour, skill and the use of abilities. They never change the pathing.
 
 ### Skill and reactions
 - Every bot plays at Veteran level, with no deliberate mistakes. Bots in the player's group play like bot-only groups.
-- A bot notices any enemy within 3000 units immediately, and group members react together. Stance and target changes are nearly instant.
+- A bot notices any enemy within 4500 units immediately (the group's picture of the fight reaches 5000), and group members react together. Stance and target changes are nearly instant.
 - Two groups that see each other engage at once: no "observe" pause and no long size-up.
 - Bots follow the same rules as players, including crowd control immunity timers.
 - Bot vs bot uses the player rules.
