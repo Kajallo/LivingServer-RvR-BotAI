@@ -1,0 +1,101 @@
+# Changelog
+
+## 1.0.0 — first public release (for Living Server v1.2.3)
+
+All the changes below are applied by `rvr_botai_patch.py` (code) or by the `db_*.py` scripts (database). They change behaviour, skill and the use of abilities. They never change the pathing.
+
+### Skill and reactions
+- Every bot plays at Veteran level, with no deliberate mistakes. Bots in the player's group play like bot-only groups.
+- A bot notices any enemy within 3000 units immediately, and group members react together. Stance and target changes are nearly instant.
+- Two groups that see each other engage at once: no "observe" pause and no long size-up.
+- Bots follow the same rules as players, including crowd control immunity timers.
+- Bot vs bot uses the player rules.
+- Bots no longer stop at checkpoints or stand around in RvR. They keep moving unless they are waiting for someone or regrouping.
+
+### Population roles (1.65 style)
+- **Zergs (warbands):** up to 40 bots in several groups with one leader, aimed at sieges.
+  - They form in the hot front: the lead is the biggest free group already there.
+  - They gather at a muster point, leave it once 3/4 of the groups have arrived, then follow the lead from gate to gate.
+  - Zerg groups may be sub-optimal, with one healer and no speed.
+- **Gank guilds:** fixed groups of eight, always the same eight bots, with classic setups per realm (for example bomb groups and body-debuff groups). They go out only when all eight are online.
+- **Pick-up eights:** always exactly eight, with at least 2 healers and a speed class. They roam for kills and only join a siege if they run into one.
+- **Small groups:** duos and groups of 3-4 are mostly stealthers. Non-stealth bots are pushed into eights.
+- **Soloers:** they join any fight they see allies in, following the same numbers rules as groups, and they finish weak enemies without health or power thresholds.
+- More guilded bots and more guild groups.
+- `db_guild_types.py` builds the gank and zerg guilds.
+
+### Hot front
+- One frontier is picked at random at start-up and rotates every 4 hours. It draws the zergs and the sieges, with all three realms and camps at the gates.
+- Gank groups, small groups and soloers favour the other two frontiers for more even fights. A few random groups go there too.
+- Nothing tells the player which front is hot.
+
+### Group combat
+- **Mezzers** keep mezzing during group fights: Sorcerer for Albion, Bard for Hibernia, Healer for Midgard.
+  - The Sorcerer also nukes when a target is low or enemy healers are out of reach.
+  - Bards and Healers heal, play songs and celerity, interrupt, and mez when in range.
+- **Healers** keep their distance, never stack on each other, and attack when nobody needs healing.
+- **Casters** attacked in melee use QuickCast plus crowd control when QuickCast is ready. Otherwise they sprint away, use an instant CC if they have one, and recast once they have distance. A caster being interrupted does not start long casts.
+- **Tanks peel** in the 1.65 way: stun with Slam, then a positional style with a snare, then switch target without touching that enemy again.
+- **Target choice:**
+  - finish the nearly dead instead of turning to every new arrival;
+  - assist rules instead of copying the player's target;
+  - a target that stealths is lost;
+  - 20 bots around an isolated enemy simply kill it, without crowd control.
+- **Groups stay together.** They do not split up or enter a fight in waves. A winning group, especially a much bigger one, keeps fighting until the enemies are dead.
+- **Hasteners** are used correctly. Buffs and songs are kept up.
+- **Archers** shoot from stealth when the opening is right. Their ranged attacks are logged and summarised.
+
+### Numbers and retreats
+- Bots compare numbers before engaging.
+  - A soloer facing 4 enemies leaves.
+  - Groups of up to 4 also leave when outnumbered.
+  - Stealthers never attack an eight.
+- A bot that is retreating does not stop when it is hit or caught.
+- Bots do not die to mobs or guards on their way to the fight.
+- Level 50 bots in the frontier hunt enemies, not mobs.
+
+### Stealth
+- Stealthers hide the moment they see someone and move at stealth speed.
+- They camp gates for up to 10 minutes.
+- Non-stealthers' stealth detection was toned down.
+
+### Realm abilities
+- Each archetype buys realm abilities in an era-correct order.
+  - **Melee:** Aug Con, Aug Dex, Purge, Mastery of Pain, Aug Str, First Aid, Ignore Pain, then Mastery of Blocking, Mastery of Parry, Toughness, Second Wind…
+  - **Casters:** Aug Acuity, Purge, Aug Acuity 3, Mastery of Concentration, Mastery of Magery, Aug Con, Wild Power, Serenity…
+  - **Healers:** Aug Acuity, Purge, Mastery of Healing, Wild Healing, Aug Con, Serenity, Bunker of Faith, Perfect Recovery…
+- Active abilities are used in combat: Purge, QuickCast, Mastery of Concentration, Ignore Pain, Bunker of Faith, Perfect Recovery and others.
+- Atlas-style realm ability icons are mapped to the classic 0.37c client icons.
+
+### Sieges and keeps
+- More sieges run at the same time.
+- Attackers commit to the siege.
+- Keep doors take x2 damage (`set_keep_door_toughness 200`) so sieges finish.
+- Bot guilds claim the keeps they take.
+
+### Respawn
+- Bots that die in RvR release to their realm's border keep, take the medallion and port to their objective. They walk when the objective is in their home frontier.
+- Bots already in an enemy frontier keep roaming there instead of going home.
+
+### Economy and companions
+- Hired companions never buy or swap their own gear. They use the gear the player gives them or loot.
+- Hired companions are called from the healer and are not summoned automatically at login.
+- Level 50 bots get an endgame kit that fills their stat, resist and skill caps.
+- Realm points earned by bots go to their guild, as for players.
+
+### Herald
+- New sections in the launcher's Herald:
+  - Realm Ranks of Each Realm;
+  - Deadliest in the Frontier;
+  - Best Kill/Death Ratio;
+  - Best of Each Class;
+  - Guilds at War;
+  - The Realms at War.
+- Data comes from the character table and the kill records.
+
+### World (database scripts)
+- No new level 1 bots and no retirements. Retired bots come back.
+- Every bot under 50 goes to 50. Hired companions are excluded.
+- Lore-style names replace names with digits or "xX".
+- RP payout: enemy bots are worth RP again after 30 seconds, and the full population is online.
+- 15% of bots are crafters.

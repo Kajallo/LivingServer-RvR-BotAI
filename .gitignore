@@ -1,0 +1,5 @@
+bot-tools/cache/
+bot-tools/install.log
+bot-tools/launcher-ready/
+bot-tools/auto/
+__pycache__/
