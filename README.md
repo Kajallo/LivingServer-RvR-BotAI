@@ -38,39 +38,93 @@ The full list is in **[CHANGELOG.md](CHANGELOG.md)**. In short:
 ## Requirements
 
 - Offline DAoC with **Living Server v1.2.3**, installed and started at least once.
-- **Windows**, with the **.NET 10 SDK** (`dotnet --version` must print 10 or newer).
-- **Python 3** (`python --version`). No extra packages are needed.
+- **Windows 10 or 11.**
+- **.NET 10 SDK** and **Python 3**. Step 1 of the tutorial below installs both.
 
-## Install
+## Install — step by step
 
-1. Copy the `bot-tools` folder of this repository into your Living Server folder, next to `playable-v0.37c-classic`. For example: `C:\OfflineDAoC-LivingServer-main\bot-tools`.
-2. **Stop the server and close the launcher.**
-3. Double-click `bot-tools\INSTALL-RVR-BOTAI.cmd`.
+The examples below assume Living Server is in `C:\OfflineDAoC-LivingServer-main`. If yours is somewhere else, use your folder instead.
 
-The installer runs these steps:
-1. Downloads the clean v1.2.3 sources once, to `bot-tools\cache`.
-2. Applies the patch and builds `GameServer.dll`.
-3. Backs up the original as `GameServer.dll.originale-1.2.3` and installs the new one.
-4. Applies the server settings listed below and patches the launcher's Herald.
+### Step 1 — Install .NET 10 SDK and Python (first time only)
 
-If anything fails, the server is left untouched. The log is `bot-tools\install.log`.
+1. **.NET 10 SDK**
+   1. Open https://dotnet.microsoft.com/download/dotnet/10.0
+   2. Under **SDK**, click the **Windows x64** installer.
+   3. Run the downloaded file and click **Install**, then **Close**.
+2. **Python 3**
+   1. Open https://www.python.org/downloads/ and click **Download Python 3.x**.
+   2. Run the downloaded file.
+   3. **On the first screen, tick "Add python.exe to PATH"** at the bottom. This matters: without it the scripts cannot be started.
+   4. Click **Install Now**, then **Close**.
+3. Check that both are installed:
+   1. Press **Windows + R**, type `cmd` and press **Enter**. A black window opens.
+   2. Type `dotnet --version` and press **Enter**. It must print a number starting with **10**.
+   3. Type `python --version` and press **Enter**. It must print **Python 3.something**.
+   4. If either command says "is not recognized", restart the PC and try again. If it still fails, reinstall that program; for Python, remember the "Add python.exe to PATH" box.
+   5. Close the black window.
 
-### One-time world setup (recommended)
+### Step 2 — Download this patch
 
-Run these once, with the server and launcher closed. Each script does a dry run without `--apply` and makes a database backup before it writes anything.
+1. On this page, click the green **Code** button near the top, then **Download ZIP**.
+2. Open your **Downloads** folder, right-click `LivingServer-RvR-BotAI-main.zip` and choose **Extract All…**, then click **Extract**.
+3. Open the extracted folder `LivingServer-RvR-BotAI-main`. Inside it there is a folder named **`bot-tools`**.
+4. Copy the `bot-tools` folder: right-click it, then **Copy**.
+5. Open your Living Server folder, for example `C:\OfflineDAoC-LivingServer-main`. It is the folder that contains `playable-v0.37c-classic`.
+6. Right-click an empty spot and choose **Paste**. If Windows asks about files with the same name (when you update the patch), choose **Replace the files in the destination**.
+
+You should now have `C:\OfflineDAoC-LivingServer-main\bot-tools\INSTALL-RVR-BOTAI.cmd`.
+
+### Step 3 — Install the patch
+
+1. **Stop the server and close the launcher.** In the server window type `exit` and press **Enter**, or close the launcher if it started the server. Wait until no server window is left.
+2. Open `C:\OfflineDAoC-LivingServer-main\bot-tools`.
+3. Double-click **`INSTALL-RVR-BOTAI.cmd`**.
+   - If Windows shows "Windows protected your PC", click **More info**, then **Run anyway**.
+4. A black window shows the progress:
+   1. The first time it downloads the v1.2.3 sources, which takes a minute or two.
+   2. It applies the patch.
+   3. It builds the server, which takes a few minutes.
+   4. It installs the new server and patches the Herald.
+5. When it prints **DONE** and "You can start the server now", press any key to close the window.
+6. Start the launcher and the server as usual.
+
+If something fails, the window says so and **your server is left untouched**. The full log is `bot-tools\install.log`.
+
+What the installer does in detail:
+- It downloads the clean v1.2.3 sources once, to `bot-tools\cache`.
+- It applies the patch and builds `GameServer.dll`.
+- It keeps a backup of the original as `GameServer.dll.originale-1.2.3`, then installs the new one.
+- It applies the server settings listed below and adds the rankings to the launcher's Herald.
+
+### Step 4 — One-time world setup (recommended)
+
+These scripts turn the bot guilds into gank and zerg guilds and raise the bots' skill. Run them **once**, with the **server and launcher closed**. Each one makes a database backup before it writes anything.
+
+1. Open `C:\OfflineDAoC-LivingServer-main\bot-tools`.
+2. Click once on the **address bar** at the top of the window (where the folder path is shown), type `cmd` and press **Enter**. A black window opens, already inside `bot-tools`.
+3. Type each line below and press **Enter** after each one. Wait until it prints **Done** before typing the next.
 
 ```
-cd bot-tools
-python db_guild_types.py --apply      # 10 gank guilds (fixed 8) + 3 zerg guilds per realm
-python db_rp_pay.py --apply           # enemy bots are worth RP again after 30 s; full population
-python db_bot_skill_max.py --apply    # skill profile of every bot at maximum
+python db_split_guilds.py --apply
+python db_guild_types.py --apply
+python db_rp_pay.py --apply
+python db_bot_skill_max.py --apply
 ```
 
-`db_split_guilds.py` splits the default macro guilds into many smaller ones. Run it before `db_guild_types.py` if you still have the default macro guilds.
+What each script does:
+- `db_split_guilds.py` splits the default bot macro guilds into many smaller ones. Skip it if you already did this.
+- `db_guild_types.py` creates 10 gank guilds per realm (fixed groups of eight) and 3 zerg guilds per realm.
+- `db_rp_pay.py` makes enemy bots worth realm points again after 30 seconds and keeps the whole population online.
+- `db_bot_skill_max.py` raises every bot's skill profile to the maximum.
 
-### After a Living Server update
+**Tip:** run any script **without** `--apply`, for example `python db_guild_types.py`, to see what it would change without changing anything.
 
-An update replaces `GameServer.dll`, so run `INSTALL-RVR-BOTAI.cmd` again.
+4. Close the black window and start the server.
+
+### After a Living Server update or a new version of this patch
+
+- **Living Server update:** the update replaces `GameServer.dll`. Stop the server and double-click `INSTALL-RVR-BOTAI.cmd` again; step 4 is not needed again.
+- **New version of this patch:** repeat steps 2 and 3.
 
 The patch is made for **v1.2.3**. If the code changed, the patcher stops and changes nothing ("text not found").
 
