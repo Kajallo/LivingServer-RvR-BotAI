@@ -32,6 +32,7 @@
 - Companions can no longer buy a realm ability without its prerequisite (Mastery of Concentration needs Augmented Acuity 3, and so on). Realm abilities already bought without it are refunded when the companion is called.
 
 ### Other
+- **Frontier teleporter mages port every 5 minutes** (`of_teleport_interval` 300), as in the old frontiers: groups leaving a portal keep arrive together.
 - `/level` takes a character to 50 (it stopped at 49).
 - **RvR population 70%.** `db_bot_goals.py` now sets level 50 goals to 55% RvR, 40% PvE groups, 5% solo PvE. Gank guild members and stealthers always go to the frontier, about 70% of the level 50 population overall, so the cut thins the zergs and the pick-up groups (more clean 8v8s). At start-up RvR goals end within 20 minutes so the new share takes hold quickly.
 - **Pets:** controlled pets (summoned or charmed) no longer get magic resists from constitution buffs. Buffs still raise their absorb, as in 1.65.

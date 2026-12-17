@@ -132,9 +132,9 @@ The patch is made for **v1.2.3**. If the code changed, the patcher stops and cha
 
 | Setting | Value | Why |
 |---|---|---|
-| Level 50 bot goals | 95% RvR, 5% PvE groups | a populated frontier |
+| Level 50 bot goals | 55% RvR, 40% PvE groups, 5% solo PvE | gank guilds and stealthers always go to the frontier: about 70% of the level 50 bots in RvR, fewer zergs and more small fights |
 | `set_keep_door_toughness` | 200 | keep doors take x2 damage, so sieges finish |
-| `of_teleport_interval` | 300 | |
+| `of_teleport_interval` | 300 | the frontier teleporter mages port every 5 minutes, as in the old frontiers, so groups leaving a portal keep arrive together and the frontier fills in waves |
 | `bot_rvr_sight_size_up` | False | bots decide at once instead of stopping to look |
 | `slash_level_target` / `allow_cata_slash_level` | 50 / True | `/level` at the trainer goes to 50 |
 | `population_newcomers` / `population_retire` | False / False | no level 1 newcomers and no retirements |
