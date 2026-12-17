@@ -33,7 +33,7 @@
 
 ### Other
 - `/level` takes a character to 50 (it stopped at 49).
-- **RvR population 70%.** `db_bot_goals.py` now sets level 50 goals to 70% RvR, 25% PvE groups, 5% solo PvE. Gank guild members and stealthers always go to the frontier, so the cut thins the zergs and the pick-up groups (more clean 8v8s). At start-up RvR goals end within 20 minutes so the new share takes hold quickly.
+- **RvR population 70%.** `db_bot_goals.py` now sets level 50 goals to 55% RvR, 40% PvE groups, 5% solo PvE. Gank guild members and stealthers always go to the frontier, about 70% of the level 50 population overall, so the cut thins the zergs and the pick-up groups (more clean 8v8s). At start-up RvR goals end within 20 minutes so the new share takes hold quickly.
 - **Pets:** controlled pets (summoned or charmed) no longer get magic resists from constitution buffs. Buffs still raise their absorb, as in 1.65.
 
 ## 1.0.1
