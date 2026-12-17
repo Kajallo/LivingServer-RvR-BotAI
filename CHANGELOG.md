@@ -1,5 +1,39 @@
 # Changelog
 
+## 1.0.2
+
+### Fights
+- **Dying enemies are finished.** A bot keeps an enemy under 20% health as its target over a group call, an interrupt assignment or a peel, and chases it up to 1500 units.
+- **Losing 8v8s.** A group retreats at 3 against 8, or at 4 against 8 with no healer alive (it kept fighting at 3 against 8 before). Gank guild groups never retreat: they fight to the last one.
+- **Purge is not instant.** Against a mez, gank guild members purge after 1 second, other bots after 2 to 7 seconds, and 4 bots in 10 outside the gank guilds keep Purge for stuns. Stuns are purged at once, as before. This gives AE mez and bomb groups their window.
+- **Speed during a chase.** Bards, Minstrels and Skalds switch back to the speed song when the group runs after a fleeing enemy (it stopped as they drew weapons). A standing fight keeps the combat song.
+- **Haste goes to melee only.** Haste is cast on tanks, melee damage dealers and melee hybrids, never on casters, healers, Shamans or Bards. Theurgist, Druid and Healer haste is kept up out of combat.
+- **Speed is kept up** out of combat, also while standing, by every class that has it (only temporary helpers did before).
+- **Cleric damage loop fixed.** Clerics and other support classes started a Smite and cancelled it at once, over and over.
+
+### Running away
+- **Outnumbered soloers and duos run in one go.** No pause between legs, home-ward (back the way they came) when that leads away from the enemies, and the run counts every enemy group in sight.
+- **Caught?** If a chaser is still on the bot after 3 seconds of running, it turns and fights for 8 seconds (crowd control, nukes), then looks again.
+- **A duel is finished first.** A bot in a fight with an enemy under 40% health (or well below its own) finishes it before running from a group that arrives.
+
+### Bombers
+- A bomber no longer gives up because an enemy looks at it: only a real interrupt stops the walk-in, as in 1.65.
+- **Peel bomb.** With no pile to bomb, a bomber runs to a group mate under attack and bombs its attackers (2 or more).
+- A bomber whose pile moves or wakes walks on to the nearest clump close by (twice at most), and a free clump (no mez) is bombed with 2 enemies in reach.
+- A lone bomber keeps nuking while a mez has more than 6 seconds left, instead of waiting beside the pile. Groups with 2 or more bombers still walk in at once and open together.
+
+### Stealthers
+- Solo stealthers attack only when they see one enemy, duos two or fewer, and they stay out of fights among many.
+- They hide when an enemy is within 6000 units and stay hidden 20 seconds after the last one is gone; after hiding they slip away instead of standing still.
+- Besides the milegates (still preferred) they camp hasteners and road crossings. One stealther in four joins siege groups.
+- A Scout slams, then goes back to the bow.
+
+### Companions
+- Companions can no longer buy a realm ability without its prerequisite (Mastery of Concentration needs Augmented Acuity 3, and so on). Realm abilities already bought without it are refunded when the companion is called.
+
+### Other
+- `/level` takes a character to 50 (it stopped at 49).
+
 ## 1.0.1
 
 - **Your target is not the group's target in RvR.** The bots in your group follow the group's assist rules, like a bot-only group; an explicit attack or assist order still sets their target. PvE is unchanged.
