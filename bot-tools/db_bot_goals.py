@@ -1,5 +1,5 @@
 """
-Offline DAoC Living Server - goals of level 50 bots: 95% RvR, 5% PvE groups (realm events), 0% solo PvE.
+Offline DAoC Living Server - goals of level 50 bots: 70% RvR, 25% PvE groups, 5% solo PvE (gank guilds and stealthers always RvR).
 Edits playable-v0.37c-classic\\runtime\\server\\bot-goals.json (read only at server start).
 First backup: bot-goals.json.originale (first run only).
 
@@ -11,7 +11,7 @@ import os, sys, json, shutil
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PATH = os.path.abspath(os.path.join(HERE, "..", "playable-v0.37c-classic", "runtime", "server", "bot-goals.json"))
-WANT = {"SoloPve": 0, "GroupPve": 5, "RvR": 95, "Battlegrounds": 0}
+WANT = {"SoloPve": 5, "GroupPve": 25, "RvR": 70, "Battlegrounds": 0}
 
 if not os.path.exists(PATH):
     sys.exit(f"File not found: {PATH}. Start the launcher/server once to create it, then run again.")
