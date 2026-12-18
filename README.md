@@ -2,7 +2,7 @@
 
 A patch for **[Offline DAoC + Living Server v1.2.3](https://github.com/chris4aker/OfflineDAoC-LivingServer)** that rewrites how the bots fight in RvR.
 
-The goal is the frontier of 2003, patch 1.65: a hot front with zergs clashing at the gates and sieging keeps, gank groups of eight roaming the other frontiers, stealthers camping the roads, soloers picking off stragglers. Every bot plays like a veteran player, with the same rules a player has.
+**The focus is the 8v8.** Bot groups of eight play group fights as in patch 1.65: a main assist and a peeler, AE mez on the incoming, interrupts on the healers, setups that push, kite or bomb, and gank guilds with fixed period compositions that fight to the last one. Around them the frontier of 2003 lives on: zergs at the gates of a hot front, stealthers on the roads, soloers picking off stragglers. Every bot plays like a veteran player, with the same rules a player has.
 
 The patch changes **behaviour, skill and the use of spells, styles, buffs and realm abilities**. It never touches the pathing.
 
@@ -121,6 +121,16 @@ What each script does:
 
 4. Close the black window and start the server.
 
+### Change the population mix (any time)
+
+Double-click **`RVR-SETUP.cmd`** in `bot-tools` with the **server stopped**. It asks four questions (press Enter to keep the value shown):
+
+- gank guilds per realm (fixed 8-man groups; default 10),
+- zerg guilds per realm (default 3) and bots per zerg guild (default 50),
+- RvR share of the other level 50 bots, in percent (default 55; gank guild members and stealthers always go RvR).
+
+It rebuilds the guilds and the goals, and the installer keeps your RvR share on later updates. More gank guilds and fewer zerg bots mean more clean 8v8s.
+
 ### After a Living Server update or a new version of this patch
 
 - **Living Server update:** the update replaces `GameServer.dll`. Stop the server and double-click `INSTALL-RVR-BOTAI.cmd` again; step 4 is not needed again.
@@ -153,11 +163,12 @@ Use `python db_set_property.py <key> <value>` to change any single setting back.
 | `INSTALL-RVR-BOTAI.cmd` | Full install: download, patch, build, install, settings, Herald |
 | `rvr_botai_patch.py` | The code patch (all or nothing; dry run without `--apply`) |
 | `herald_rankings_patch.py` | Rankings in the launcher's Herald |
-| `db_guild_types.py` | Gank and zerg guilds |
+| `RVR-SETUP.cmd` | Asks how many gank and zerg guilds and what RvR share you want, then applies them |
+| `db_guild_types.py` | Gank and zerg guilds (`--gank`, `--zerg`, `--zerg-size`) |
 | `db_split_guilds.py` | Many small bot guilds instead of macro guilds |
 | `db_bot_skill_max.py` | Bot skill profile at maximum |
 | `db_rp_pay.py` | RP payout of enemy bots and full population |
-| `db_bot_goals.py` | Goals of level 50 bots |
+| `db_bot_goals.py` | Goals of level 50 bots (`--rvr` percent, saved in `rvr-setup.json`) |
 | `db_bots_to_50.py` | Every bot under 50 to level 50 |
 | `db_unretire_bots.py` | Brings retired bots back |
 | `db_clean_bot_names.py` | Lore-style names for bots named like "Stabba4" |

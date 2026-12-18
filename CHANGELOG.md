@@ -34,6 +34,7 @@
 - **No goal shuffle at start-up.** The 1.0.2 shortcut that ended RvR goals within 20 minutes of a restart is gone.
 - **True bombers only.** A PBAE counts only if its level is at least the bot level minus 20 (a Wizard with 9 cold no longer walks in with a level 7 PBAE).
 - `/who` shows each bot's guild, and filters on it.
+- **`RVR-SETUP.cmd`** asks how many gank guilds and zerg guilds per realm, zerg guild size and RvR share you want, and applies them (`db_bot_goals.py --rvr`, saved in `rvr-setup.json`).
 
 ## 1.0.2
 
