@@ -1,5 +1,40 @@
 # Changelog
 
+## 1.0.3
+
+### Group setups (bot-only groups)
+- **Groups play by their composition.** Melee groups (3-4+ tanks) always push and close the gap. Caster groups kite enemy melee groups to pull them out of their healers' range, but only the member actually chased backs off: a free caster keeps casting. Hybrid groups (2-3 casters + 2-3 tanks) push caster groups and kite melee groups. Bomb groups (3+ bombers) stay packed, and anyone hit in melee runs to the bombers.
+- **A melee group against 4+ casters, supports and healers splits** to interrupt more targets.
+- **Kiting stays healable.** A kite step never takes a bot more than 1500 units from its nearest group healer; it sidesteps instead of running straight away from the group.
+- **Out of power, still moving.** A caster or healer with no power, chased by an enemy melee, runs behind its group's healer instead of stopping to swing its staff.
+- **Sizing up an enemy group takes 1.5-2.5 seconds** (it was 6-12).
+
+### Assist
+- **One main assist, one peeler.** The peeler is a tank with Slam (42 shield), preferably a Paladin, Hero or Warrior, and is never the main assist (with one tank only, a caster calls the targets). Other tanks stay on assist. With nothing to defend, the peeler joins the assist instead of pacing.
+- **Kill through mez.** A called target that gets mezzed is still killed at 65% health or less.
+- **Tank groups open on one target** for the first 15 seconds.
+- **Stranded enemies die.** An enemy left alone near a group (at most one ally within 1000, at least three times as many of ours within 1500) is killed at once, healers included.
+- **Pets follow the group's call**, never the player's raw target.
+- **Real interrupts.** One interrupter per enemy healer. It stays on assist and switches only when the healer casts. Tanks go only when they can reach a cast, or when every other threat is controlled.
+- **No target ping-pong.** In RvR a bot keeps a new target at least 3 seconds (and while casting), unless it dies, gets mezzed, or a peel or an interrupt calls.
+- **Rooted casters cast** instead of trying to step around walls.
+
+### Crowd control
+- **AE mez on the incoming.** When two groups meet, every AE mezzer (not only one) mezzes as many enemies as it can in the first 15 seconds, backline first (healers and casters count more), and walks into range if needed. Outside the opening, a bot tries another AE mez every 3 seconds (it was 60): it is the strongest CC in the game, zergs and sieges included.
+
+### Stealthers
+- A stealther no longer leaves stealth to take a teleporter while enemies are in sight or right after hiding.
+- After leaving stealth a bot moves at full speed again (it kept stealth speed until its next order).
+- Stealth slow and sprint were applied twice to RvR bots; now once, as for players.
+
+### Other
+- **Bot deaths during a fight.** A dead bot does not release while anyone of its group is still fighting in the zone (up to 4 minutes), in bot groups and in the player's group.
+- **Rest after a fight.** In the frontier a group regroups on its leader before resting, and moves on with everyone at 90% health and power, 80% endurance (it waited for exactly 100%, scattered).
+- **Gank guilds log in first** after a restart, so their groups form right away.
+- **No goal shuffle at start-up.** The 1.0.2 shortcut that ended RvR goals within 20 minutes of a restart is gone.
+- **True bombers only.** A PBAE counts only if its level is at least the bot level minus 20 (a Wizard with 9 cold no longer walks in with a level 7 PBAE).
+- `/who` shows each bot's guild, and filters on it.
+
 ## 1.0.2
 
 ### Fights
