@@ -9,6 +9,10 @@ The patch changes **behaviour, skill and the use of spells, styles, buffs and re
 > This is an unofficial, independent project. It is not made or supported by the Living Server author.
 > Please do not report problems with this patch on the Living Server repository.
 
+> **December 2026: the Living Server repository is not reachable at the moment, so v1.2.3 cannot be downloaded from there.**
+> - **You already have v1.2.3 installed:** this patch still works. Since 1.0.4 it includes the server sources it needs.
+> - **You don't have v1.2.3:** this patch alone is not enough. It contains no game client and no game files.
+
 ## What it does
 
 The full list is in **[CHANGELOG.md](CHANGELOG.md)**. In short:
@@ -31,7 +35,7 @@ The full list is in **[CHANGELOG.md](CHANGELOG.md)**. In short:
 - **Realm abilities.** Each archetype buys realm abilities in an era-correct order (Purge, MoC, IP, BoF, SoS…) and uses the active ones in combat.
 - **Sieges.** More sieges at once, attackers commit, and keep doors take double damage so sieges finish.
 - **Respawn.** Bots release to their border keep, take the medallion and port back to the fight.
-- **Herald.** Rankings are added to the launcher's Herald: realm ranks, deadliest players, K/D, best of each class, guilds at war and realm totals.
+- **Herald.** Rankings are added to the launcher's Herald: realm ranks, deadliest players, K/D, best of each class, guilds at war and realm totals. Only with the full v1.2.3 sources (see Install).
 - **Pets.** Bots kill the owner, not the pet; pets on the group are mezzed, stunned or rooted.
 - **Companions.** Hired companions stay companions: they are called from the healer and never buy their own gear.
 
@@ -81,20 +85,23 @@ You should now have `C:\OfflineDAoC-LivingServer-main\bot-tools\INSTALL-RVR-BOTA
 3. Double-click **`INSTALL-RVR-BOTAI.cmd`**.
    - If Windows shows "Windows protected your PC", click **More info**, then **Run anyway**.
 4. A black window shows the progress:
-   1. The first time it downloads the v1.2.3 sources, which takes a minute or two.
+   1. It extracts the clean v1.2.3 server sources, which come with the patch.
    2. It applies the patch.
    3. It builds the server, which takes a few minutes.
-   4. It installs the new server and patches the Herald.
+   4. It installs the new server.
 5. When it prints **DONE** and "You can start the server now", press any key to close the window.
 6. Start the launcher and the server as usual.
 
 If something fails, the window says so and **your server is left untouched**. The full log is `bot-tools\install.log`.
 
 What the installer does in detail:
-- It downloads the clean v1.2.3 sources once, to `bot-tools\cache`.
+- It extracts the clean v1.2.3 server sources from `bot-tools\source-1.2.3`. If an older version of this patch already downloaded the full sources (`bot-tools\cache\ls123.zip`), it uses those: **keep that file**.
 - It applies the patch and builds `GameServer.dll`.
 - It keeps a backup of the original as `GameServer.dll.originale-1.2.3`, then installs the new one.
-- It applies the server settings listed below and adds the rankings to the launcher's Herald.
+- It applies the server settings listed below.
+- It adds the rankings to the launcher's Herald, only if `bot-tools\cache\ls123.zip` is there: the launcher sources are not included in this repository.
+
+The build needs an internet connection: .NET downloads its libraries from NuGet.
 
 ### Step 4 — One-time world setup (recommended)
 
@@ -133,7 +140,7 @@ It rebuilds the guilds and the goals, and the installer keeps your RvR share on 
 
 ### After a Living Server update or a new version of this patch
 
-- **Living Server update:** the update replaces `GameServer.dll`. Stop the server and double-click `INSTALL-RVR-BOTAI.cmd` again; step 4 is not needed again.
+- **Living Server update or repair:** it replaces `GameServer.dll`. Stop the server and double-click `INSTALL-RVR-BOTAI.cmd` again; step 4 is not needed again.
 - **New version of this patch:** repeat steps 2 and 3.
 
 The patch is made for **v1.2.3**. If the code changed, the patcher stops and changes nothing ("text not found").
@@ -160,7 +167,8 @@ Use `python db_set_property.py <key> <value>` to change any single setting back.
 
 | File | What it does |
 |---|---|
-| `INSTALL-RVR-BOTAI.cmd` | Full install: download, patch, build, install, settings, Herald |
+| `INSTALL-RVR-BOTAI.cmd` | Full install: extract, patch, build, install, settings, Herald |
+| `source-1.2.3` | Clean Living Server v1.2.3 server sources (GPL-3.0), used by the installer |
 | `rvr_botai_patch.py` | The code patch (all or nothing; dry run without `--apply`) |
 | `herald_rankings_patch.py` | Rankings in the launcher's Herald |
 | `RVR-SETUP.cmd` | Asks how many gank and zerg guilds and what RvR share you want, then applies them |

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.4
+
+- **The installer works again.** The Living Server repository is not reachable at the moment, and the installer downloaded the v1.2.3 sources from it. The clean server sources (GPL-3.0, with their licence and credits) are now included in `bot-tools\source-1.2.3`. You still need Living Server v1.2.3 installed: no game client or game files are included.
+- The Herald rankings are skipped if the full sources from an earlier install (`bot-tools\cache\ls123.zip`) are not there.
+- No change to the bots.
+
 ## 1.0.3
 
 ### Group setups (bot-only groups)

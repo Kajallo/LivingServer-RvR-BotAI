@@ -39,17 +39,21 @@ if exist "%SRC%" (
   echo ERROR: cannot delete %SRC%. Close any window open on that folder and run again.
   goto :fail
 )
-rem The 1.2.3 zip is downloaded once (bot-tools\cache\ls123.zip); then only source and tools\claude-version are extracted
-if not exist "%HERE%cache" mkdir "%HERE%cache"
-if not exist "%HERE%cache\ls123.zip" (
-  echo Downloading the v1.2.3 sources ^(first time only^)...
-  powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/chris4aker/OfflineDAoC-LivingServer/archive/refs/tags/v1.2.3.zip' -OutFile '%HERE%cache\ls123.zip.part'; Move-Item -Force '%HERE%cache\ls123.zip.part' '%HERE%cache\ls123.zip'" >> "%LOG%" 2>&1
+rem The clean 1.2.3 server sources (GPL-3.0) come with this patch: bot-tools\source-1.2.3. A full 1.2.3 zip already
+rem downloaded by an older version of this script (bot-tools\cache\ls123.zip) is used first: it also has the launcher sources
+set "ZIP=%HERE%source-1.2.3\living-server-1.2.3-server-source.zip"
+if exist "%HERE%cache\ls123.zip" set "ZIP=%HERE%cache\ls123.zip"
+if not exist "%ZIP%" (
+  echo ERROR: the 1.2.3 sources are missing. Copy the whole bot-tools folder again. >> "%LOG%"
+  echo ERROR: the 1.2.3 sources are missing. Copy the whole bot-tools folder again.
+  goto :fail
 )
+echo Sources: %ZIP% >> "%LOG%"
 echo Extracting clean sources...
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; Add-Type -AssemblyName System.IO.Compression.FileSystem; $z=[IO.Compression.ZipFile]::OpenRead('%HERE%cache\ls123.zip'); try { foreach ($e in $z.Entries) { $i=$e.FullName.IndexOf('/'); if ($i -lt 0) { continue }; $rel=$e.FullName.Substring($i+1); if (-not ($rel.StartsWith('source/') -or $rel.StartsWith('tools/claude-version/') -or $rel -eq 'CREDITS.md')) { continue }; $out=Join-Path '%SRC%' $rel; if ($e.FullName.EndsWith('/')) { New-Item -ItemType Directory -Force -Path $out | Out-Null; continue }; New-Item -ItemType Directory -Force -Path (Split-Path $out) | Out-Null; [IO.Compression.ZipFileExtensions]::ExtractToFile($e, $out, $true) } } finally { $z.Dispose() }" >> "%LOG%" 2>&1
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; Add-Type -AssemblyName System.IO.Compression.FileSystem; $z=[IO.Compression.ZipFile]::OpenRead('%ZIP%'); try { foreach ($e in $z.Entries) { $i=$e.FullName.IndexOf('/'); if ($i -lt 0) { continue }; $rel=$e.FullName.Substring($i+1); if (-not ($rel.StartsWith('source/') -or $rel.StartsWith('tools/claude-version/') -or $rel -in 'CREDITS.md','LICENSE','THIRD_PARTY.md')) { continue }; $out=Join-Path '%SRC%' $rel; if ($e.FullName.EndsWith('/')) { New-Item -ItemType Directory -Force -Path $out | Out-Null; continue }; New-Item -ItemType Directory -Force -Path (Split-Path $out) | Out-Null; [IO.Compression.ZipFileExtensions]::ExtractToFile($e, $out, $true) } } finally { $z.Dispose() }" >> "%LOG%" 2>&1
 if errorlevel 1 (
-  echo ERROR downloading/extracting the sources. >> "%LOG%"
-  echo ERROR downloading/extracting the sources. See the log.
+  echo ERROR extracting the sources. >> "%LOG%"
+  echo ERROR extracting the sources. See the log.
   goto :fail
 )
 :havesrc
@@ -123,6 +127,11 @@ if not defined BOTAI_AUTO pause
 exit /b 0
 
 :herald
+if not exist "%SRC%\source\tools\DAoCLivingServer.Launcher\DAoCLivingServer.Launcher.csproj" (
+  echo HERALD: launcher sources not included, launcher not touched. >> "%LOG%"
+  echo Herald rankings skipped: they need the launcher sources, which are not included. The bot patch is complete.
+  exit /b 0
+)
 echo Herald: patching and building the launcher...
 python "%HERE%herald_rankings_patch.py" "%SRC%\source\tools" --apply >> "%LOG%" 2>&1
 if errorlevel 1 (
