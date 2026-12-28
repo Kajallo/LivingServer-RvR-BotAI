@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Herald</title>
+<style>
+:root{color-scheme:dark;--bg:#15171b;--panel:#1c1f25;--line:#2d323b;--ink:#ece7db;--dim:#9a9c9f;--brass:#d3ad63;--a:#e0665b;--m:#6b9fe6;--h:#5bb777;--serif:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+header{border-bottom:1px solid var(--line);background:#111317}
+.bar{max-width:1240px;margin:auto;padding:14px 20px;display:flex;gap:8px 26px;align-items:center;flex-wrap:wrap}
+.brand{font:600 25px/1 var(--serif);color:var(--brass)}
+nav{display:flex;gap:4px;flex-wrap:wrap}nav a{padding:6px 11px;border-radius:5px;color:var(--dim)}nav a[aria-current]{color:var(--ink);background:#262a32}
+.find{margin-left:auto;position:relative}
+input,select{background:#101216;border:1px solid var(--line);color:var(--ink);border-radius:5px;padding:7px 10px;font:inherit;max-width:100%}
+.find input{width:230px}.hits{position:absolute;right:0;top:40px;width:310px;background:var(--panel);border:1px solid var(--line);border-radius:6px;z-index:5;overflow:hidden;box-shadow:0 10px 30px #0009}
+.hits a{display:flex;justify-content:space-between;gap:10px;padding:7px 12px}.hits a:hover{background:#272c35;text-decoration:none}
+main{max-width:1240px;margin:auto;padding:26px 20px 60px}
+h1{font:600 33px/1.15 var(--serif);margin:0 0 4px}h2{font:600 20px/1.2 var(--serif);margin:0 0 10px}
+section{margin:0 0 34px;min-width:0}.sub{color:var(--dim);margin:0 0 20px}.dim{color:var(--dim)}
+.r1{color:var(--a)}.r2{color:var(--m)}.r3{color:var(--h)}
+.war{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:34px}
+.realm{background:var(--panel);border-radius:8px;padding:16px 18px;border-top:4px solid}
+.realm.b1{border-color:var(--a)}.realm.b2{border-color:var(--m)}.realm.b3{border-color:var(--h)}
+.realm h2{margin-bottom:8px;font-size:23px}.kv{display:grid;grid-template-columns:1fr auto;gap:3px 12px;margin:0}.kv dt{color:var(--dim)}.kv dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:0 34px}.half{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}
+th,td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--dim);font-weight:600;font-size:13px}
+tbody tr:hover{background:#1f232a}.n{text-align:right;font-variant-numeric:tabular-nums}
+th button{all:unset;cursor:pointer}th button:focus-visible{outline:2px solid var(--brass)}th[aria-sort] button{color:var(--brass)}
+.name{font-weight:600}.you{color:var(--brass)}
+.tabs{display:flex;gap:4px;margin:0 0 10px;flex-wrap:wrap}.tabs button,.pages button{background:none;border:1px solid var(--line);color:var(--dim);border-radius:5px;padding:5px 12px;font:inherit;cursor:pointer}.tabs button[aria-pressed=true]{color:var(--ink);background:#2a2f38}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px;align-items:center}
+.pages{display:flex;gap:10px;align-items:center;margin-top:14px}.pages button:disabled{opacity:.4;cursor:default}
+.stats{display:flex;flex-wrap:wrap;gap:14px 38px;margin:18px 0 26px;padding:16px 0;border:solid var(--line);border-width:1px 0}.stats b{display:block;font:600 25px/1.2 var(--serif);font-variant-numeric:tabular-nums}.stats span{color:var(--dim);font-size:13px}
+.prog{height:6px;background:#2a2f38;border-radius:3px;max-width:420px;margin:8px 0 4px;overflow:hidden}.prog i{display:block;height:100%;background:var(--brass)}
+.spec{display:grid;grid-template-columns:minmax(110px,170px) 1fr 34px;gap:6px 12px;align-items:center}.spec .track{height:8px;background:#2a2f38;border-radius:4px;overflow:hidden}.spec i{display:block;height:100%;background:currentColor}
+.empty{color:var(--dim);padding:12px 0}ul.plain{list-style:none;padding:0;margin:0}ul.plain li{padding:6px 0;border-bottom:1px solid var(--line)}
+footer{max-width:1240px;margin:auto;padding:0 20px 40px;color:var(--dim);font-size:13px}footer a{text-decoration:underline}
+@media(max-width:860px){.war,.two,.half{grid-template-columns:minmax(0,1fr)}.find{margin:0;width:100%}.find input,.hits{width:100%}h1{font-size:27px}}
+</style></head><body>
+<header><div class="bar"><a class="brand" href="#/">Camelot Herald</a><nav id="nav"></nav>
+<div class="find"><input id="q" type="search" placeholder="Find a character or guild" aria-label="Find a character or guild" autocomplete="off"><div class="hits" id="hits" hidden></div></div></div></header>
+<main id="main"></main><footer id="foot"></footer>
+<script>
+const D=/*DATA*/null;
+const R=['','Albion','Midgard','Hibernia'],P=D.people,G=D.guilds;
+const [N,RE,CL,RA,LV,RP,GU,K,DE,RP1,RP7,K1,K7,D1,D7,ON,ZO,SP,PL,AB,PH,PS,PT]=Array(23).keys();
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),num=n=>Number(n||0).toLocaleString('en-US');
+const need=n=>n<=1?0:Math.round(25/3*n**3-12.5*n*n+25/6*n);
+const lvl=p=>{if(p<=0)return 0;let i=1;while(i<99&&need(i+1)<=p)i++;return i},rr=p=>{const i=lvl(p);return(i/10|0)+1+'L'+i%10};
+const kd=(k,d)=>(k/Math.max(1,d)).toFixed(2);
+const ago=t=>{const s=Math.max(0,D.now-t);return s<3600?(s/60|0)+' min ago':s<86400?(s/3600|0)+' h ago':(s/86400|0)+' d ago'};
+const who=i=>`<a class="name r${P[i][RE]}" href="#/character/${i}">${esc(P[i][N])}</a>${P[i][PL]?' <span class="you" title="Player">★</span>':''}`;
+const guild=g=>g<0?'<span class="dim">–</span>':`<a href="#/guild/${g}">${esc(G[g][0])}</a>`;
+const all=[...P.keys()],sum=(l,f)=>l.reduce((t,i)=>t+P[i][f],0);
+const members=G.map(()=>[]);all.forEach(i=>{if(P[i][GU]>=0)members[P[i][GU]].push(i)});
+const place=[];all.slice().sort((a,b)=>P[b][RP]-P[a][RP]).forEach((i,n)=>place[i]=n+1);
+const names=new Map();all.forEach(i=>names.set(P[i][N],i));
+const table=(head,rows,none='Nothing yet.')=>rows.length?`<div class="scroll"><table><thead><tr>${head.map(h=>`<th${h[1]?' class="n"':''}>${h[0]}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td${head[i][1]?' class="n"':''}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:`<p class="empty">${none}</p>`;
+// ---- arena
+const side=(g,s)=>g[s]||null;
+const arenaOf={};D.arena.forEach(([t,g])=>['a','b'].forEach(s=>{const n=side(g,s);if(!n)return;const o=arenaOf[n]??={w:0,l:0,k:0,d:0};if(g.w)g.w===s?o.w++:o.l++;o.k+=s==='a'?g.db:g.da;o.d+=s==='a'?g.da:g.db}));
+const gByName=new Map(G.map((g,i)=>[g[0],i]));
+const team=(g,s)=>{const n=side(g,s);if(!n)return`<span class="you">${esc(g.player)}'s group</span>`;const i=gByName.get(n);return i==null?esc(n):`<a class="name r${G[i][1]}" href="#/guild/${i}">${esc(n)}</a>`};
+const matches=l=>table([['When'],['Team'],['Result',1],['Against'],['Length',1]],l.map(([t,g])=>{const b=g.w==='b',x=b?'b':'a',y=b?'a':'b';return[`<a href="#/match/${t}">${ago(t)}</a>`,team(g,x)+(g.w?'':' <span class="dim">(draw)</span>'),b?`${g.da}–${g.db}`:`${g.db}–${g.da}`,team(g,y),Math.floor(g.s/60)+':'+String(g.s%60).padStart(2,'0')]}),'No arena matches yet.');
+// ---- pages
+const keepsOf=r=>D.keeps.filter(k=>k[1]===r).length;
+let span='7';
+function home(){
+ const win={1:['24 hours',RP1,K1],7:['7 days',RP7,K7],0:['All time',RP,K]}[span];
+ const top=all.filter(i=>P[i][win[1]]>0).sort((a,b)=>P[b][win[1]]-P[a][win[1]]).slice(0,20);
+ const gs=G.map((g,i)=>[i,sum(members[i],win[1]),sum(members[i],win[2])]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,10);
+ return`<h1>The state of the war</h1><p class="sub">${num(P.length)} characters in ${G.length} guilds. ${num(sum(all,K1))} enemies slain in the last 24 hours.</p>
+<div class="war">${[1,2,3].map(r=>{const l=all.filter(i=>P[i][RE]===r);return`<div class="realm b${r}"><h2 class="r${r}">${R[r]}</h2><dl class="kv"><dt>Realm points, 7 days</dt><dd>${num(sum(l,RP7))}</dd><dt>Kills, 24 hours</dt><dd>${num(sum(l,K1))}</dd><dt>Keeps held</dt><dd>${keepsOf(r)}</dd><dt>Relics held</dt><dd>${D.relics.filter(x=>x[0]===r).length}</dd><dt>In the world now</dt><dd>${num(l.filter(i=>P[i][ON]).length)}</dd></dl></div>`}).join('')}</div>
+<div class="tabs" role="group" aria-label="Period">${[['1','24 hours'],['7','7 days'],['0','All time']].map(([v,t])=>`<button data-span="${v}" aria-pressed="${span===v}">${t}</button>`).join('')}</div>
+<div class="two"><section><h2>Top characters</h2>${table([['#',1],['Name'],['Class'],['Guild'],['Rank',1],['Realm points',1],['Kills',1]],top.map((i,n)=>[n+1,who(i),esc(P[i][CL]),guild(P[i][GU]),rr(P[i][RP]),num(P[i][win[1]]),num(P[i][win[2]])]))}<p><a class="dim" href="#/characters">All characters</a></p></section>
+<div><section><h2>Top guilds</h2>${table([['#',1],['Guild'],['Realm points',1],['Kills',1]],gs.map(([g,p,k],n)=>[n+1,`<span class="r${G[g][1]}">${guild(g)}</span>`,num(p),num(k)]))}</section>
+<section><h2>Where the blood flows</h2>${table([['Zone'],['Kills, 24 h',1]],D.heat.map(z=>[esc(z[0]),num(z[1])]))}</section></div></div>
+<div class="half"><section><h2>Latest kills</h2>${kills(D.feed.slice(0,15))}</section><section><h2>Latest arena matches</h2>${matches(D.arena.slice(0,10))}</section></div>`}
+const kills=l=>table([['When'],['Killer'],['Victim'],['Zone']],l.map(([t,a,b,z])=>[ago(t),who(a),who(b),esc(z)]));
+// all characters
+const F={t:'',r:'',c:'',g:'',s:RP,up:0,p:0,o:''};
+const cols=[['Name',N],['Class',CL],['Guild',GU],['Level',LV,1],['Rank',RP,1],['Realm points',RP,1],['RP 24 h',RP1,1],['RP 7 d',RP7,1],['Kills',K,1],['Deaths',DE,1],['K/D','kd',1]];
+function listed(){const t=F.t.toLowerCase();const v=(i)=>F.s==='kd'?(P[i][K]>=20?P[i][K]/Math.max(1,P[i][DE]):-1):F.s===GU?(P[i][GU]<0?'~':G[P[i][GU]][0]):P[i][F.s];
+ return all.filter(i=>{const p=P[i];return(!F.r||p[RE]==F.r)&&(!F.c||p[CL]===F.c)&&(!F.g||p[GU]==F.g)&&(!F.o||(F.o==='on'?p[ON]:p[PL]))&&(!t||p[N].toLowerCase().includes(t))}).sort((a,b)=>{const x=v(a),y=v(b);return(x<y?-1:x>y?1:0)*(F.up?1:-1)||P[b][RP]-P[a][RP]})}
+function rows(){const l=listed(),size=50,last=Math.max(0,Math.ceil(l.length/size)-1);F.p=Math.min(F.p,last);
+ return`<p class="dim">${num(l.length)} characters${F.s==='kd'?' (K/D ranks those with at least 20 kills)':''}</p><div class="scroll"><table><thead><tr><th class="n">#</th>${cols.map(c=>`<th class="${c[2]?'n':''}"${F.s===c[1]&&c[0]!=='Rank'?` aria-sort="${F.up?'ascending':'descending'}"`:''}><button data-sort="${c[1]}">${c[0]}</button></th>`).join('')}</tr></thead><tbody>${l.slice(F.p*size,F.p*size+size).map((i,n)=>{const p=P[i];return`<tr><td class="n dim">${F.p*size+n+1}</td><td>${who(i)}</td><td>${esc(p[CL])}</td><td>${guild(p[GU])}</td><td class="n">${p[LV]}</td><td class="n">${rr(p[RP])}</td><td class="n">${num(p[RP])}</td><td class="n">${num(p[RP1])}</td><td class="n">${num(p[RP7])}</td><td class="n">${num(p[K])}</td><td class="n">${num(p[DE])}</td><td class="n">${kd(p[K],p[DE])}</td></tr>`}).join('')}</tbody></table></div>
+${l.length?`<div class="pages"><button data-page="-1"${F.p?'':' disabled'}>Previous</button><span class="dim">Page ${F.p+1} of ${last+1}</span><button data-page="1"${F.p<last?'':' disabled'}>Next</button></div>`:'<p class="empty">No character matches these filters.</p>'}`}
+function characters(){const cl=[...new Set(all.filter(i=>!F.r||P[i][RE]==F.r).map(i=>P[i][CL]))].sort(),opt=(v,t,c)=>`<option value="${esc(v)}"${String(c)===String(v)?' selected':''}>${esc(t)}</option>`;
+ return`<h1>Characters</h1><p class="sub">Every bot and player of the three realms. Select a column title to sort.</p><div class="filters"><input data-f="t" type="search" placeholder="Name" aria-label="Name" value="${esc(F.t)}">
+<select data-f="r" aria-label="Realm">${opt('','All realms',F.r)}${[1,2,3].map(r=>opt(r,R[r],F.r)).join('')}</select><select data-f="c" aria-label="Class">${opt('','All classes',F.c)}${cl.map(c=>opt(c,c,F.c)).join('')}</select>
+<select data-f="g" aria-label="Guild">${opt('','All guilds',F.g)}${G.map((g,i)=>[g[0],i,g[1]]).filter(g=>members[g[1]].length&&(!F.r||g[2]==F.r)).sort((a,b)=>a[0].localeCompare(b[0])).map(g=>opt(g[1],g[0],F.g)).join('')}</select>
+<select data-f="o" aria-label="Show">${opt('','Everyone',F.o)}${opt('on','In the world now',F.o)}${opt('pl','Players only',F.o)}</select></div><div id="rows">${rows()}</div>`}
+const prettyRA=s=>s.split(';').filter(Boolean).map(x=>{const[a,l]=x.split('|');return esc(a.replace('AtlasOF_','').replace('MCL','Mystic Crystal Lore').replace(/^Aug/,'Augmented ').replace(/([a-z])([A-Z])/g,'$1 $2'))+' '+l}).join(', ');
+function character(i){const p=P[i];if(!p)return missing();
+ const beat=[],lost=[];for(let x=0;x<D.pairs.length;x+=4){if(D.pairs[x]===i)beat.push([D.pairs[x+1],D.pairs[x+2],D.pairs[x+3]]);if(D.pairs[x+1]===i)lost.push([D.pairs[x],D.pairs[x+2],D.pairs[x+3]])}
+ const by=(a,b)=>b[1]-a[1]||b[2]-a[2],l=lvl(p[RP]),lo=need(l),hi=need(l+1),spec=p[SP].split(';').map(s=>s.split('|')).filter(s=>+s[1]>1).sort((a,b)=>b[1]-a[1]);
+ const inR=1+all.filter(x=>P[x][RE]===p[RE]&&P[x][RP]>p[RP]).length,inC=1+all.filter(x=>P[x][CL]===p[CL]&&P[x][RP]>p[RP]).length;
+ const m=D.arena.filter(([t,g])=>[...g.ta,...g.tb].includes(p[N]+'/'+p[CL])),pair=(t,r,none)=>table([[t],['Class'],['Times',1],['Last']],r.sort(by).slice(0,12).map(x=>[who(x[0]),esc(P[x[0]][CL]),num(x[1]),x[2]?ago(x[2]):'']),none);
+ return`<h1 class="r${p[RE]}">${esc(p[N])}</h1><p class="sub">Level ${p[LV]} ${esc(p[RA])} ${esc(p[CL])} of ${R[p[RE]]}${p[GU]>=0?', '+guild(p[GU]):''}${p[PL]?' <span class="you">★ Player</span>':''}<br>${p[ON]?`In the world, ${esc(p[ZO]||'somewhere')}`:p[ZO]?`Offline, last seen in ${esc(p[ZO])}`:''}</p>
+<div>Realm rank <b>${rr(p[RP])}</b>, ${num(p[RP])} realm points</div><div class="prog"><i style="width:${Math.min(100,(p[RP]-lo)/Math.max(1,hi-lo)*100)}%"></i></div><div class="dim">${num(Math.max(0,hi-p[RP]))} to ${rr(hi)}</div>
+<div class="stats"><div><b>#${num(place[i])}</b><span>of the server</span></div><div><b>#${num(inR)}</b><span>in ${R[p[RE]]}</span></div><div><b>#${num(inC)}</b><span>${esc(p[CL])}</span></div><div><b>${num(p[K])}</b><span>kills</span></div><div><b>${num(p[DE])}</b><span>deaths</span></div><div><b>${kd(p[K],p[DE])}</b><span>K/D</span></div>${p[PT]?`<div><b>${p[PT]>=1440?num(Math.floor(p[PT]/1440))+'d '+Math.floor(p[PT]%1440/60)+'h':Math.floor(p[PT]/60)+'h '+p[PT]%60+'m'}</b><span>time played</span></div>`:''}${p[PL]?`<div><b>${num(p[PH])}</b><span>kills shared in</span></div><div><b>${num(p[PS])}</b><span>solo kills</span></div>`:''}</div>
+<div class="half"><section><h2>Lately</h2>${table([['Period'],['Realm points',1],['Frontier kills',1],['Frontier deaths',1]],[['24 hours',num(p[RP1]),num(p[K1]),p[PL]?'–':num(p[D1])],['7 days',num(p[RP7]),num(p[K7]),p[PL]?'–':num(p[D7])]])}</section>
+<section><h2>Specialization</h2><div class="spec r${p[RE]}">${spec.map(s=>`<span style="color:var(--ink)">${esc(s[0])}</span><span class="track"><i style="width:${s[1]*2}%"></i></span><span class="n">${s[1]}</span>`).join('')||'<span class="dim">Unknown</span>'}</div>${p[AB]?`<p class="dim">Realm abilities: ${prettyRA(p[AB])}</p>`:''}</section>
+<section><h2>Favourite victims</h2>${pair('Victim',beat,'No kills recorded.')}</section><section><h2>Killed most by</h2>${pair('Killer',lost,'No deaths recorded.')}</section></div>${m.length?`<section><h2>Arena matches</h2>${matches(m.slice(0,15))}</section>`:''}`}
+let gr='',gs=RP;
+function guilds(){const l=G.map((g,i)=>i).filter(g=>members[g].length&&(!gr||G[g][1]==gr)),v=g=>gs==='avg'?sum(members[g],RP)/members[g].length:gs==='n'?members[g].length:sum(members[g],gs);l.sort((a,b)=>v(b)-v(a));
+ const c=[['Members','n'],['Realm points',RP],['Per member','avg'],['RP 7 d',RP7],['Kills',K],['Kills 7 d',K7],['Deaths',DE]];
+ return`<h1>Guilds</h1><p class="sub">Totals of their members. Select a column title to sort.</p><div class="filters"><select data-gr aria-label="Realm"><option value="">All realms</option>${[1,2,3].map(r=>`<option value="${r}"${gr==r?' selected':''}>${R[r]}</option>`).join('')}</select></div>
+<div class="scroll"><table><thead><tr><th class="n">#</th><th>Guild</th><th>Realm</th>${c.map(x=>`<th class="n"${gs===x[1]?' aria-sort="descending"':''}><button data-gs="${x[1]}">${x[0]}</button></th>`).join('')}<th class="n">K/D</th><th class="n">Arena W–L</th></tr></thead><tbody>${l.map((g,n)=>{const m=members[g],k=sum(m,K),d=sum(m,DE),a=arenaOf[G[g][0]];return`<tr><td class="n dim">${n+1}</td><td class="name r${G[g][1]}">${guild(g)}</td><td>${R[G[g][1]]}</td><td class="n">${m.length}</td><td class="n">${num(sum(m,RP))}</td><td class="n">${num(Math.round(sum(m,RP)/m.length))}</td><td class="n">${num(sum(m,RP7))}</td><td class="n">${num(k)}</td><td class="n">${num(sum(m,K7))}</td><td class="n">${num(d)}</td><td class="n">${kd(k,d)}</td><td class="n">${a?a.w+'–'+a.l:''}</td></tr>`}).join('')}</tbody></table></div>`}
+function guildPage(g){if(!G[g])return missing();const m=members[g].slice().sort((a,b)=>P[b][RP]-P[a][RP]),k=sum(m,K),d=sum(m,DE),a=arenaOf[G[g][0]],kp=D.keeps.filter(x=>x[4]===G[g][0]);
+ return`<h1 class="r${G[g][1]}">${esc(G[g][0])}</h1><p class="sub">Guild of ${R[G[g][1]]}, ${m.length} members${kp.length?'. Holds '+kp.map(x=>esc(x[0])).join(', '):''}</p><div class="stats"><div><b>${num(sum(m,RP))}</b><span>realm points</span></div><div><b>${num(sum(m,RP7))}</b><span>in 7 days</span></div><div><b>${num(k)}</b><span>kills</span></div><div><b>${num(d)}</b><span>deaths</span></div><div><b>${kd(k,d)}</b><span>K/D</span></div>${a?`<div><b>${a.w}–${a.l}</b><span>arena won–lost</span></div>`:''}</div>
+<section><h2>Members</h2>${table([['#',1],['Name'],['Class'],['Race'],['Level',1],['Rank',1],['Realm points',1],['RP 7 d',1],['Kills',1],['Deaths',1],['K/D',1]],m.map((i,n)=>[n+1,who(i),esc(P[i][CL]),esc(P[i][RA]),P[i][LV],rr(P[i][RP]),num(P[i][RP]),num(P[i][RP7]),num(P[i][K]),num(P[i][DE]),kd(P[i][K],P[i][DE])]))}</section>${a?`<section><h2>Arena matches</h2>${matches(D.arena.filter(([t,x])=>side(x,'a')===G[g][0]||side(x,'b')===G[g][0]).slice(0,20))}</section>`:''}`}
+function classes(){return`<h1>Classes</h1><p class="sub">How each class fares. Average realm points tell more than totals, because some classes are more common.</p>${[1,2,3].map(r=>{const cs=[...new Set(all.filter(i=>P[i][RE]===r).map(i=>P[i][CL]))].map(c=>[c,all.filter(i=>P[i][RE]===r&&P[i][CL]===c)]).sort((a,b)=>sum(b[1],RP)/b[1].length-sum(a[1],RP)/a[1].length);
+ return`<section><h2 class="r${r}">${R[r]}</h2>${table([['Class'],['Characters',1],['Average RP',1],['Average RP, 7 d',1],['Kills',1],['Deaths',1],['K/D',1],['Best']],cs.map(([c,l])=>{const k=sum(l,K),d=sum(l,DE);return[esc(c),l.length,num(Math.round(sum(l,RP)/l.length)),num(Math.round(sum(l,RP7)/l.length)),num(k),num(d),kd(k,d),who(l.reduce((a,b)=>P[b][RP]>P[a][RP]?b:a))]}))}</section>`}).join('')}`}
+const relic=[['','Scabbard of Excalibur',"Thor's Hammer","Lug's Spear of Lightning"],['',"Merlin's Staff",'Horn of Valhalla','Cauldron of Dagda']];
+function war(){return`<h1>Keeps and relics</h1><p class="sub">${D.keeps.filter(k=>k[1]!==k[2]).length} keeps are in enemy hands.</p><div class="war">${[1,2,3].map(r=>`<section><h2 class="r${r}">Lands of ${R[r]}</h2><ul class="plain">${D.keeps.filter(k=>k[2]===r).sort((a,b)=>(b[1]!==b[2])-(a[1]!==a[2])||a[0].localeCompare(b[0])).map(k=>`<li><span class="name r${k[1]}">${esc(k[0])}</span> <span class="dim">level ${k[3]}${k[1]!==k[2]?', held by '+R[k[1]]:''}${k[4]?'<br>'+(gByName.has(k[4])?guild(gByName.get(k[4])):esc(k[4])):''}</span></li>`).join('')}</ul></section>`).join('')}</div><section><h2>Relics</h2>${table([['Relic'],['Home'],['Held by']],D.relics.map(x=>[esc(relic[x[2]]?.[x[1]]||'Relic'),R[x[1]],`<span class="r${x[0]}">${R[x[0]]}</span>`]))}</section><section><h2>Latest kills</h2>${kills(D.feed)}</section>`}
+function arena(){const l=Object.entries(arenaOf).sort((a,b)=>b[1].w-a[1].w||a[1].l-b[1].l||b[1].k-a[1].k),mine=D.arena.filter(x=>x[1].player);const w=mine.filter(x=>x[1].w==='a').length;
+ return`<h1>8v8 arena</h1><p class="sub">${D.arena.length} matches recorded.${mine.length?` The player's group won ${w} of ${mine.length}.`:''}</p><section><h2>Teams</h2>${table([['#',1],['Guild'],['Won',1],['Lost',1],['Win rate',1],['Kills',1],['Deaths',1]],l.map(([n,o],i)=>{const g=gByName.get(n);return[i+1,g==null?esc(n):`<span class="name r${G[g][1]}">${guild(g)}</span>`,o.w,o.l,Math.round(o.w/(o.w+o.l||1)*100)+'%',o.k,o.d]}))}</section><section><h2>Matches</h2>${matches(D.arena)}</section>`}
+function match(t){const m=D.arena.find(x=>x[0]==t);if(!m)return missing();const g=m[1],list=(l,s)=>`<section><h2>${team(g,s)}${g.w===s?' <span class="dim">won</span>':''}</h2><ul class="plain">${l.map(x=>{const[n,c]=x.split('/'),i=names.get(n);return`<li>${i==null?esc(n):who(i)} <span class="dim">${esc(c)}</span></li>`}).join('')}</ul></section>`;
+ return`<h1>Arena match</h1><p class="sub">${new Date(t*1000).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'})}, ${Math.floor(g.s/60)} min ${g.s%60} s</p><div class="half">${list(g.ta,'a')}${list(g.tb,'b')}</div><section><h2>How it went</h2><ul class="plain">${g.deaths.split('; ').filter(Boolean).map(x=>{const y=x.match(/^(\d+)s ([AB]):(.+)\((.*)\)$/);if(!y)return'';const i=names.get(y[3]);return`<li><span class="dim">${y[1]} s</span> &nbsp;${i==null?esc(y[3]):who(i)} <span class="dim">${esc(y[4])} died</span></li>`}).join('')||'<li class="dim">Nobody died.</li>'}</ul></section>`}
+const missing=()=>'<h1>Not found</h1><p class="sub">This record is not in the Herald. <a href="#/characters">See all characters</a>.</p>';
+const menu=[['','The war',home],['characters','Characters',characters],['guilds','Guilds',guilds],['classes','Classes',classes],['keeps','Keeps and relics',war],['arena','Arena',arena]];
+const sub={character:[character,'characters'],guild:[guildPage,'guilds'],match:[match,'arena']};
+function show(top=true){const[,a='',b]=location.hash.split('/');const s=sub[a],p=menu.find(m=>m[0]===a)||menu[0];$('#nav').innerHTML=menu.map(m=>`<a href="#/${m[0]}"${(s?s[1]:p[0])===m[0]?' aria-current="page"':''}>${m[1]}</a>`).join('');$('#main').innerHTML=s?s[0](+b):p[2]();document.title=($('#main h1')?.textContent||'')+' · Camelot Herald';if(top)scrollTo(0,0)}
+addEventListener('hashchange',()=>{$('#hits').hidden=true;show()});
+$('#main').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.span){span=d.span;show(false);$(`[data-span="${span}"]`).focus()}
+ else if(d.sort){const s=isNaN(d.sort)?d.sort:+d.sort;F.up=F.s===s?!F.up:[N,CL,GU].includes(s);F.s=s;F.p=0;$('#rows').innerHTML=rows();$(`[data-sort="${d.sort}"]`).focus()}
+ else if(d.page){F.p+=+d.page;$('#rows').innerHTML=rows();$('#rows').scrollIntoView({block:'start'})}
+ else if(d.gs){gs=isNaN(d.gs)?d.gs:+d.gs;show(false);$(`[data-gs="${d.gs}"]`).focus()}});
+$('#main').addEventListener('input',e=>{const d=e.target.dataset;if('gr'in d){gr=e.target.value;show(false)}else if(d.f){F[d.f]=e.target.value;F.p=0;if(d.f==='r'){F.c=F.g='';show(false)}else $('#rows').innerHTML=rows()}});
+$('#q').addEventListener('input',e=>{const t=e.target.value.trim().toLowerCase(),h=$('#hits');if(t.length<2){h.hidden=true;return}
+ const f=(l,n)=>l.filter(i=>n(i).toLowerCase().includes(t)).sort((a,b)=>n(b).toLowerCase().startsWith(t)-n(a).toLowerCase().startsWith(t)).slice(0,7);
+ h.innerHTML=f(all,i=>P[i][N]).map(i=>`<a href="#/character/${i}"><span class="name r${P[i][RE]}">${esc(P[i][N])}</span><span class="dim">${esc(P[i][CL])} ${rr(P[i][RP])}</span></a>`).join('')+f([...G.keys()],i=>G[i][0]).map(i=>`<a href="#/guild/${i}"><span class="name r${G[i][1]}">${esc(G[i][0])}</span><span class="dim">Guild</span></a>`).join('')||'<p class="empty" style="padding:0 12px">No character or guild has that name.</p>';h.hidden=false});
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){const a=$('#hits a');if(a)location.hash=a.hash}if(e.key==='Escape')$('#hits').hidden=true});
+document.addEventListener('click',e=>{if(!e.target.closest('.find'))$('#hits').hidden=true});
+const day=t=>new Date(t*1000).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'});
+$('#foot').innerHTML=`Written ${day(D.now)}; reload the page for newer data. The 24 hour and 7 day realm points are counted from ${day(D.since[0])} and ${day(D.since[1])}. Every kill is recorded since ${day(D.first)}; before that, only those the bots remember. <a href="index.html">Server firsts, crafters and bestiary</a> are in the old Herald.`;
+show();
+</script></body></html>

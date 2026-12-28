@@ -10,13 +10,17 @@ The patch changes **behaviour, skill and the use of spells, styles, buffs and re
 > Please do not report problems with this patch on the Living Server repository.
 
 > **December 2026: the Living Server repository is not reachable at the moment, so v1.2.3 cannot be downloaded from there.**
-> - **You already have v1.2.3 installed:** this patch still works. Since 1.0.4 it includes the server sources it needs.
+> - **You already have v1.2.3 installed:** this patch still works. It includes the sources it needs.
 > - **You don't have v1.2.3:** this patch alone is not enough. It contains no game client and no game files.
+
+> **Version 1.0.9 is a work in progress and not fully tested.** The balance of the 8v8 fights is still being tuned.
 
 ## What it does
 
 The full list is in **[CHANGELOG.md](CHANGELOG.md)**. In short:
 
+- **8v8 arena.** `/arena start` takes your full guild group against a gank guild of any realm, your own included, with 90 seconds to buff. See [The arena](#the-arena).
+- **The opening matters.** Instant interrupts go on the enemy mezzers first.
 - **Every bot is a Veteran.** Instant reactions, no deliberate mistakes. Bots notice enemies within 4500 units straight away and groups react together.
 - **The population is split into roles, as in 1.65.**
   - **Zergs:** up to 40 bots in several groups with one leader. They muster, then move from gate to gate in the hot front.
@@ -35,7 +39,8 @@ The full list is in **[CHANGELOG.md](CHANGELOG.md)**. In short:
 - **Realm abilities.** Each archetype buys realm abilities in an era-correct order (Purge, MoC, IP, BoF, SoS…) and uses the active ones in combat.
 - **Sieges.** More sieges at once, attackers commit, and keep doors take double damage so sieges finish.
 - **Respawn.** Bots release to their border keep, take the medallion and port back to the fight.
-- **Herald.** Rankings are added to the launcher's Herald: realm ranks, deadliest players, K/D, best of each class, guilds at war and realm totals. Only with the full v1.2.3 sources (see Install).
+- **Herald.** A new page with every bot and player, guilds, kills, the war and the arena rankings. Double-click `HERALD.cmd` to write it and open it.
+- **Launcher.** A new look, the arena results, and a page to prepare the guilds and bots of a new world (creating it is still to come).
 - **Pets.** Bots kill the owner, not the pet; pets on the group are mezzed, stunned or rooted.
 - **Companions.** Hired companions stay companions: they are called from the healer and never buy their own gear.
 
@@ -85,21 +90,21 @@ You should now have `C:\OfflineDAoC-LivingServer-main\bot-tools\INSTALL-RVR-BOTA
 3. Double-click **`INSTALL-RVR-BOTAI.cmd`**.
    - If Windows shows "Windows protected your PC", click **More info**, then **Run anyway**.
 4. A black window shows the progress:
-   1. It extracts the clean v1.2.3 server sources, which come with the patch.
+   1. It extracts the clean v1.2.3 server and launcher sources, which come with the patch.
    2. It applies the patch.
    3. It builds the server, which takes a few minutes.
-   4. It installs the new server.
+   4. It installs the new server and the new launcher.
 5. When it prints **DONE** and "You can start the server now", press any key to close the window.
 6. Start the launcher and the server as usual.
 
 If something fails, the window says so and **your server is left untouched**. The full log is `bot-tools\install.log`.
 
 What the installer does in detail:
-- It extracts the clean v1.2.3 server sources from `bot-tools\source-1.2.3`. If an older version of this patch already downloaded the full sources (`bot-tools\cache\ls123.zip`), it uses those: **keep that file**.
+- It extracts the clean v1.2.3 server and launcher sources from `bot-tools\source-1.2.3`.
 - It applies the patch and builds `GameServer.dll`.
 - It keeps a backup of the original as `GameServer.dll.originale-1.2.3`, then installs the new one.
 - It applies the server settings listed below.
-- It adds the rankings to the launcher's Herald, only if `bot-tools\cache\ls123.zip` is there: the launcher sources are not included in this repository.
+- It builds the launcher and replaces `DAoCLivingServer.dll`, with a backup as `DAoCLivingServer.dll.originale-1.2.3`. If the launcher is open it is left as it is: close it and run the install again.
 
 The build needs an internet connection: .NET downloads its libraries from NuGet.
 
@@ -128,7 +133,24 @@ What each script does:
 
 4. Close the black window and start the server.
 
-### Change the population mix (any time)
+## The arena
+
+1. Be in a guild of your own, with a full group: you and seven bots or companions, all members of that guild.
+2. Type `/arena start`. Your group and eight members of a gank guild move to a closed field.
+3. You have 90 seconds to buff. Nobody can move or attack before the start.
+4. The match ends when one side is dead or after 10 minutes, then everyone goes back where they were.
+
+| Command | What it does |
+|---|---|
+| `/arena start` | against a random gank guild of any realm |
+| `/arena start albion` (or `midgard`, `hibernia`) | against a gank guild of that realm |
+| `/arena start <guild name>` | against that guild, also with a part of its name |
+| `/arena stop` | ends the match |
+| `/arena status` | who is still alive |
+
+After a restart give the gank guilds a few minutes to log in.
+
+## Change the population mix (any time)
 
 Double-click **`RVR-SETUP.cmd`** in `bot-tools` with the **server stopped**. It asks four questions (press Enter to keep the value shown):
 
@@ -168,9 +190,12 @@ Use `python db_set_property.py <key> <value>` to change any single setting back.
 | File | What it does |
 |---|---|
 | `INSTALL-RVR-BOTAI.cmd` | Full install: extract, patch, build, install, settings, Herald |
+| `bot-rules.txt` | Optional: copy it to `playable-v0.37c-classic\runtime\server` to switch single bot rules off |
 | `source-1.2.3` | Clean Living Server v1.2.3 server sources (GPL-3.0), used by the installer |
 | `rvr_botai_patch.py` | The code patch (all or nothing; dry run without `--apply`) |
-| `herald_rankings_patch.py` | Rankings in the launcher's Herald |
+| `herald_rankings_patch.py` | The new launcher: settings, rankings and look (from `launcher-src`) |
+| `HERALD.cmd`, `herald_build.py`, `herald_page.html` | Write and open the new Herald page |
+| `db_gank_trim.py` | Gank guilds back to their eight members |
 | `RVR-SETUP.cmd` | Asks how many gank and zerg guilds and what RvR share you want, then applies them |
 | `db_guild_types.py` | Gank and zerg guilds (`--gank`, `--zerg`, `--zerg-size`) |
 | `db_split_guilds.py` | Many small bot guilds instead of macro guilds |
@@ -184,11 +209,12 @@ Use `python db_set_property.py <key> <value>` to change any single setting back.
 | `db_bot_crafters.py` | Crafter share among bots |
 | `db_set_property.py` | Shows or changes one server setting |
 
-To undo the install, copy `GameServer.dll.originale-1.2.3` back over `GameServer.dll` in `playable-v0.37c-classic\runtime\server`. Each database script prints the name of its backup.
+To undo the install, copy `GameServer.dll.originale-1.2.3` back over `GameServer.dll` in `playable-v0.37c-classic\runtime\server`, and `DAoCLivingServer.dll.originale-1.2.3` over `DAoCLivingServer.dll` in `playable-v0.37c-classic\runtime`. Each database script prints the name of its backup.
 
 ## Credits
 
 - **Kajal** — design, testing, and the 1.65 RvR feel this patch is built around.
+- **FelixGB** — his Offline DAoC fork: the ideas behind the opening places, the fighters' lanes, the peeler's choice of target and the assist rules come from his work.
 - **chris4aker** — [Living Server](https://github.com/chris4aker/OfflineDAoC-LivingServer), the world and bot engine this patch builds on.
 - **Offline DAoC** and **OpenDAoC** — the server this all runs on.
 
@@ -197,3 +223,5 @@ Dark Age of Camelot is a trademark of Broadsword Online Games. This project is n
 ## License
 
 GPL-3.0, the same license as Living Server. See [LICENSE](LICENSE).
+
+The code was written with the help of AI tools. If you build on it, please credit this project and the ones above; the license requires that your version stays open under the same terms.

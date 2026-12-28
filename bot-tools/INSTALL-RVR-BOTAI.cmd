@@ -39,23 +39,36 @@ if exist "%SRC%" (
   echo ERROR: cannot delete %SRC%. Close any window open on that folder and run again.
   goto :fail
 )
-rem The clean 1.2.3 server sources (GPL-3.0) come with this patch: bot-tools\source-1.2.3. A full 1.2.3 zip already
-rem downloaded by an older version of this script (bot-tools\cache\ls123.zip) is used first: it also has the launcher sources
+rem The clean 1.2.3 server and launcher sources (GPL-3.0) come with this patch: bot-tools\source-1.2.3. The full 1.2.3 zip
+rem downloaded by an old version of this script (bot-tools\cache\ls123.zip) is used only when one of them is missing
 set "ZIP=%HERE%source-1.2.3\living-server-1.2.3-server-source.zip"
-if exist "%HERE%cache\ls123.zip" set "ZIP=%HERE%cache\ls123.zip"
+set "ZIP2=%HERE%source-1.2.3\living-server-1.2.3-launcher-source.zip"
+set "OLDZIP="
+if not exist "%ZIP%" if exist "%HERE%cache\ls123.zip" set "OLDZIP=1"
+if not exist "%ZIP2%" if exist "%HERE%cache\ls123.zip" set "OLDZIP=1"
+if defined OLDZIP set "ZIP=%HERE%cache\ls123.zip"
+if defined OLDZIP set "ZIP2="
 if not exist "%ZIP%" (
   echo ERROR: the 1.2.3 sources are missing. Copy the whole bot-tools folder again. >> "%LOG%"
   echo ERROR: the 1.2.3 sources are missing. Copy the whole bot-tools folder again.
   goto :fail
 )
-echo Sources: %ZIP% >> "%LOG%"
 echo Extracting clean sources...
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; Add-Type -AssemblyName System.IO.Compression.FileSystem; $z=[IO.Compression.ZipFile]::OpenRead('%ZIP%'); try { foreach ($e in $z.Entries) { $i=$e.FullName.IndexOf('/'); if ($i -lt 0) { continue }; $rel=$e.FullName.Substring($i+1); if (-not ($rel.StartsWith('source/') -or $rel.StartsWith('tools/claude-version/') -or $rel -in 'CREDITS.md','LICENSE','THIRD_PARTY.md')) { continue }; $out=Join-Path '%SRC%' $rel; if ($e.FullName.EndsWith('/')) { New-Item -ItemType Directory -Force -Path $out | Out-Null; continue }; New-Item -ItemType Directory -Force -Path (Split-Path $out) | Out-Null; [IO.Compression.ZipFileExtensions]::ExtractToFile($e, $out, $true) } } finally { $z.Dispose() }" >> "%LOG%" 2>&1
+call :extract "%ZIP%"
 if errorlevel 1 (
   echo ERROR extracting the sources. >> "%LOG%"
   echo ERROR extracting the sources. See the log.
   goto :fail
 )
+rem without the launcher sources only the launcher is left as it is
+if defined ZIP2 if exist "%ZIP2%" call :extract "%ZIP2%"
+goto :havesrc
+
+:extract
+echo Sources: %~1 >> "%LOG%"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; Add-Type -AssemblyName System.IO.Compression.FileSystem; $z=[IO.Compression.ZipFile]::OpenRead('%~1'); try { foreach ($e in $z.Entries) { $i=$e.FullName.IndexOf('/'); if ($i -lt 0) { continue }; $rel=$e.FullName.Substring($i+1); if (-not ($rel.StartsWith('source/') -or $rel.StartsWith('tools/claude-version/') -or $rel -in 'CREDITS.md','LICENSE','THIRD_PARTY.md')) { continue }; $out=Join-Path '%SRC%' $rel; if ($e.FullName.EndsWith('/')) { New-Item -ItemType Directory -Force -Path $out | Out-Null; continue }; New-Item -ItemType Directory -Force -Path (Split-Path $out) | Out-Null; [IO.Compression.ZipFileExtensions]::ExtractToFile($e, $out, $true) } } finally { $z.Dispose() }" >> "%LOG%" 2>&1
+exit /b %errorlevel%
+
 :havesrc
 
 echo Applying the patch...
@@ -116,8 +129,10 @@ rem new bots start low: every bot to 50 (hired companions excluded)
 python "%HERE%db_bots_to_50.py" --apply >> "%LOG%" 2>&1
 python "%HERE%db_guild_rp.py" --apply >> "%LOG%" 2>&1
 python "%HERE%db_bot_crafters.py" --apply >> "%LOG%" 2>&1
+rem gank guilds back to their 1.65 eight (later members, stealthers and archers out)
+python "%HERE%db_gank_trim.py" --apply >> "%LOG%" 2>&1
 
-rem --- Herald: our rankings inside the launcher's Herald (a failure here does not block the rest) ---
+rem --- Launcher: the new look, the settings and the rankings of the Herald (a failure here does not block the rest) ---
 call :herald
 echo DONE: GameServer.dll replaced. Original 1.2.3 files saved as *.originale-1.2.3. >> "%LOG%"
 echo.
@@ -129,10 +144,10 @@ exit /b 0
 :herald
 if not exist "%SRC%\source\tools\DAoCLivingServer.Launcher\DAoCLivingServer.Launcher.csproj" (
   echo HERALD: launcher sources not included, launcher not touched. >> "%LOG%"
-  echo Herald rankings skipped: they need the launcher sources, which are not included. The bot patch is complete.
+  echo Launcher skipped: its sources are missing. The bot patch is complete.
   exit /b 0
 )
-echo Herald: patching and building the launcher...
+echo Launcher: patching and building...
 python "%HERE%herald_rankings_patch.py" "%SRC%\source\tools" --apply >> "%LOG%" 2>&1
 if errorlevel 1 (
   echo HERALD: the patch does not apply, launcher not touched. >> "%LOG%"

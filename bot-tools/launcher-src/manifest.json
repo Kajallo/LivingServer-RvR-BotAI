@@ -1,0 +1,22 @@
+{
+ "DAoCLivingServer.Launcher/ThemeControls.cs": "bcd1607465ca54b31e76fc509545029c16714f52cddbf0448e00bc6c630a86ca",
+ "DAoCLivingServer.Launcher/MainForm.Passport.cs": "e858320d0a8c4235074c626c02538b1d2dba9f0ae44dc38e6e6e1db191e0a637",
+ "DAoCLivingServer.Launcher/ExchangeSalesForm.cs": "9f8cf169afb7cb4fb00e95c0530fba6127d6ff2c57a4d4b4e830eb06b15b4fc0",
+ "DAoCLivingServer.Launcher/WorldSetup.cs": null,
+ "DAoCLivingServer.Launcher/PassportForm.cs": "65af450ca66fba1f44f5a6179a6bb4719e59174196f29c14a0b908aab74fd243",
+ "DAoCLivingServer.Launcher/AboutForm.cs": "f3884817288bce9b9353bbab6c1df4567c356aa192d7c91919c498ff4d9b25c4",
+ "DAoCLivingServer.Launcher/BattlegroundsPanel.cs": "7f09a77b5f5574a737369829e1e9bf808c7b1ecf1afaa7e37e11725faf7a7805",
+ "DAoCLivingServer.Launcher/SocialExpansionSettings.cs": "15a1fc8a6c0dcd2f69c60f75b9b5cd5337ee9133bfa054cb42e88af690625025",
+ "DAoCLivingServer.Launcher/BotDetailsPanel.cs": "ea401842549b8ffd5250ef24d20d39bf9fe7a897ddcc4f66ab712535f95cbd83",
+ "DAoCLivingServer.Launcher/MainForm.Updates.cs": "1ead7ee1bf0490fb2d4bb15609e1b25594daa85f78a68d56a3625301d6e903c7",
+ "DAoCLivingServer.Launcher/SettingsControl.cs": "ebbf89d0f7f6ba9dd4712138aa76f9f99e8618baed3c82356a6d7bfe5eb1892a",
+ "DAoCLivingServer.Launcher/MainForm.Shell.cs": null,
+ "DAoCLivingServer.Launcher/BotCharacterGenerator.cs": "7556aeb700932b518d90ebd5c14ce31d4131c73f3b00726c5c18e787427e6f9a",
+ "DAoCLivingServer.Launcher/BestiaryControl.cs": "8daa0902ec7934602b7232cbcf628c72f43f07c137aa314be7a7883dfbfe9d89",
+ "DAoCLivingServer.Launcher/MainForm.cs": "faf2f9de97709d46cdad97e798c6ecf357eaa2a6d2b32275c4056efdb6f7a14c",
+ "DAoCLivingServer.Launcher/JoinFriendForm.cs": "37347c0831dcb382ecacb146ffc5862ccfe6ddca704dc4b00b2c79ebb50eec70",
+ "DAoCLivingServer.Launcher/WorldSetupControl.cs": null,
+ "DAoCLivingServer.Launcher/HostForFriendsForm.cs": "39f89e372ce99a3d5754f1d99d8b83ed386252e5f5f872f54c765fa77289fd69",
+ "DAoCLivingServer.Launcher/LauncherSettingsCatalog.cs": "7585a1189753fabe42e03747c942b003642b9732e8c0802fa4b715bf5ecf7074",
+ "DAoCLivingServer.Launcher/RealmEventRecordsControl.cs": "51456f42bc55b45884b37a6d4f13a57881d18a2e9369ea558fd6ade86ec2db8d"
+}

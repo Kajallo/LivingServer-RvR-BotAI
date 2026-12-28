@@ -1,5 +1,62 @@
 # Changelog
 
+## 1.0.9
+
+> **Work in progress, not fully tested.** The arena, the launcher and the Herald are in daily use; the balance of the fights is still being tuned and some behaviours will look wrong. Reports are welcome.
+
+The biggest update so far: the 8v8 reworked, an arena to play it, a new Herald and a new launcher.
+
+### Arena 8v8
+- **`/arena start`** takes your full guild group (you and seven bots) to a closed field against a gank guild. 90 seconds to buff, everyone at full health, power and endurance, then 8 against 8 until one side is dead. Ability timers are the real ones.
+- A bot that ends up in a spot with no way out is moved next to a groupmate.
+- **Any realm, your own too.** A gank guild of your realm fights as an enemy there, and you read its members as race and realm rank. Choose with `/arena start midgard` or `/arena start <guild name>`. `/arena stop` ends the match.
+- **Bots against bots:** a file `arena-sim.txt` in `runtime\server` with lines like `Guild A|Guild B` runs matches without a player, for testing.
+
+### The opening
+- **The first mez decides the fight**, with Purge on 30 minutes. Instant interrupts are kept for the enemy mezzers and thrown at them on the incoming.
+- A mez or a stun puts its target in combat and ends its speed song: a group that purges no longer arrives at full speed.
+- Opening mez on the pile, chained crowd control that never lands on the kill target or on immune ones, everyone in on the same call.
+
+### Melee groups
+- All the tanks start together, pick casters and healers one each when there are enough hands, and come back to the called target when it is nearly dead.
+- Supports follow their front line instead of waiting behind it.
+- A tank does not follow a kiting caster far out of its healers' reach.
+- **A target below 30% is finished**, not left for another one. A rooted tank hits the enemy next to it.
+- With two more alive than the enemy the whole group hunts; if new enemies show up everyone goes back to the place of its setup.
+
+### Peel
+- One peeler per group. In groups of bots it holds one attacker until it is stunned and snared, then takes the next: Slam is repeated until it lands, never on immune targets.
+- Bots stop hitting a target that a groupmate is mezzing or rooting.
+
+### Casters, bombers, healers
+- Casters keep casting while nobody is on them, and use the spells and debuffs of their real specialization.
+- Bomb groups stay together, walk in and open at once. Melee leave the area of a bomber under Mastery of Concentration and go for someone else.
+- Clerics and other healers deal damage when nobody needs them; heals come first, then resurrections.
+- Shamans interrupt, disease and root; Bards keep endurance up and use no weapons.
+- Out of power, casters and healers still interrupt.
+
+### Specializations and realm abilities
+- Gank guilds use 8v8 specializations for every class, with tanks at 42 shield or more and two damage types when a class is doubled.
+- Realm abilities are used at the right moment, and not at all when the group is clearly ahead.
+
+### Switches
+- The newest rules can be turned off one by one, without building again: `bot-rules.txt` in `runtime\server` (a ready one is in `bot-tools`). Names: `instants-on-mezzers`, `finish-off`, `rooted-hit`, `cc-ends-speed`.
+
+### World
+- **Shifts:** every bot has its own playing hours (`bot_schedule_mode` = `shifts`).
+- **The world goes on while the server is off** (experimental, on by default, switch in the launcher's "Offline time" page): realm points, kills, keeps and raids for the time the server was stopped. Your characters never change.
+- Hasteners and speed for stealthers follow the players' rules.
+
+### Herald
+- A new page with every bot and player, guilds, kills, the war and the arena rankings. `HERALD.cmd` writes it and opens it; the launcher's button opens it too.
+
+### Launcher
+- A new look, simple and easy to read, with the realms at a glance and the arena results.
+- **New world** page: prepares the guilds and bots of a new world. Creating the world is not there yet, and the world you play is never changed by this page.
+
+### Install
+- The launcher sources of v1.2.3 are included too, so the launcher is built on every PC.
+
 ## 1.0.4
 
 - **The installer works again.** The Living Server repository is not reachable at the moment, and the installer downloaded the v1.2.3 sources from it. The clean server sources (GPL-3.0, with their licence and credits) are now included in `bot-tools\source-1.2.3`. You still need Living Server v1.2.3 installed: no game client or game files are included.

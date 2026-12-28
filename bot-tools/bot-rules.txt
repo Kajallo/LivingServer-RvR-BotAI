@@ -1,0 +1,5 @@
+# Bot rules: put =off to switch one off, =on to switch it back. Read again every 5 seconds, no restart needed.
+instants-on-mezzers=on
+finish-off=on
+rooted-hit=on
+cc-ends-speed=on
